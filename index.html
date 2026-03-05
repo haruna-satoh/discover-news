@@ -1,28 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Discover NEWS - 代表曲一覧</title>
     <script defer src="./js/main.js"></script>
-</head>
-<body>
-    <header>
-        <h1>Discover NEWS</h1>
-        <p>代表曲一覧</p>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen p-6">
+    <header class="mb-8 text-center">
+      <h1 class="text-3xl font-bold">Discover NEWS</h1>
+      <p class="text-gray-600">代表曲一覧</p>
     </header>
 
     <main>
-        <section>
-            <h2>代表曲</h2>
-            <ul id="song-list">
-
-            </ul>
-        </section>
+      <section>
+        <h2>代表曲</h2>
+        <ul id="song-list" class="grid gap-6 md:gred-cols-2"></ul>
+      </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Discover NEWS</p>
+      <p>&copy; 2026 Discover NEWS</p>
     </footer>
-</body>
+  </body>
 </html>
