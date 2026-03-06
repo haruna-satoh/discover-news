@@ -79,32 +79,36 @@ const songs = [
 
 const songList = document.getElementById("song-list");
 
-songs.forEach((song) => {
-  const li = document.createElement("li");
+function renderSongs(songArray) {
+  songList.innerHTML = "";
 
-  li.className =
-    "bg-white p-6 rounded-2xl shadow hover:shadow-lg transition duration-300";
+  songArray.forEach((song) => {
+    const li = document.createElement("li");
 
-  li.innerHTML = `
-    <h3 class="text-xl font-bold mb-2">${song.title}</h3>
+    li.className =
+      "bg-white p-6 rounded-2xl shadow hover:shadow-lg transition duration-300 cursor-pointer";
+
+    li.innerHTML = `
+      <h3 class="text-xl font-bold mb-2">${song.title}</h3>
     <p class="text-gray-500 text-sm">${song.year}年 / ${song.type}</p>
-  `;
+    `;
 
-  li.classList.add("cursor-pointer");
+    li.addEventListener("click", () => {
+      document.getElementById("modal-title").textContent = song.title;
+      document.getElementById("modal-year").textContent =
+        `発売年: ${song.year}`;
+      document.getElementById("modal-type").textContent = `種類: ${song.type}`;
+      document.getElementById("modal-description").textContent =
+        song.description;
 
-  li.addEventListener("click", () => {
-    const modal = document.getElementById("modal");
-    document.getElementById("modal-title").textContent = song.title;
-    document.getElementById("modal-year").textContent = `発売年: ${song.year}`;
-    document.getElementById("modal-type").textContent = `種類: ${song.type}`;
-    document.getElementById("modal-description").textContent = song.description;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
 
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
+    songList.appendChild(li);
   });
-
-  songList.appendChild(li);
-});
+}
+renderSongs(songs);
 
 const closeModal = document.getElementById("close-modal");
 const modal = document.getElementById("modal");
@@ -119,6 +123,18 @@ modal.addEventListener("click", (e) => {
     modal.classList.add("hidden");
     (modal, classList.remove("flex"));
   }
+});
+
+const searchInput = document.getElementById("search");
+
+searchInput.addEventListener("input", () => {
+  const keyword = searchInput.value.toLowerCase();
+
+  const filteredSongs = songs.filter((song) =>
+    song.title.toLowerCase().includes(keyword),
+  );
+
+  renderSongs(filteredSongs);
 });
 
 console.log(songs);
