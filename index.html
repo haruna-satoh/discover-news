@@ -16,12 +16,25 @@
     <main>
       <section>
         <h2>代表曲</h2>
-        <ul id="song-list" class="grid gap-6 md:gred-cols-2"></ul>
+        <ul id="song-list" class="grid gap-6 md:grid-cols-2"></ul>
       </section>
     </main>
 
     <footer>
       <p>&copy; 2026 Discover NEWS</p>
     </footer>
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center"
+    >
+      <div class="bg-white p-6 rounded-2xl w-80 relative">
+        <button id="close-modal" class="absolute top-2 right-2 text-gray-500">
+          ✖️
+        </button>
+        <h2 id="modal-title" class="text-xl font-bold mb-2"></h2>
+        <p id="modal-year" class="text-gray-600"></p>
+        <p id="modal-type" class="text-gray-600"></p>
+      </div>
+    </div>
   </body>
 </html>
