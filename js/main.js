@@ -3,13 +3,15 @@ const songs = [
     title: "チャンカパーナ",
     year: 2012,
     type: "single",
+    month: 7,
     members: 4,
     description:
       "4人体制初シングル。ライブではサビの振り付けを一緒に踊ると楽しい♪「チャンカパーナ」とは「愛しい人」という造語。",
   },
   {
     title: "weeeek",
-    year: 2008,
+    year: 2007,
+    month: 11,
     type: "single",
     members: 6,
     description:
@@ -18,6 +20,7 @@ const songs = [
   {
     title: "U R not alone",
     year: 2017,
+    month: 3,
     type: "album",
     members: 4,
     description:
@@ -26,6 +29,7 @@ const songs = [
   {
     title: "フルスイング",
     year: 2012,
+    month: 7,
     type: "single",
     members: 4,
     description:
@@ -34,6 +38,7 @@ const songs = [
   {
     title: "劇判",
     year: 2023,
+    month: 8,
     type: "album",
     members: 3,
     description:
@@ -42,6 +47,7 @@ const songs = [
   {
     title: "NEWSニッポン",
     year: 2003,
+    month: 11,
     type: "single",
     members: 9,
     description: "デビュー曲で唯一の9人体制の曲。",
@@ -49,6 +55,7 @@ const songs = [
   {
     title: "星をめざして",
     year: 2007,
+    month: 3,
     type: "single",
     members: 6,
     description:
@@ -57,13 +64,15 @@ const songs = [
   {
     title: "カナリヤ",
     year: 2020,
+    month: 12,
     type: "single",
     description:
       "3人体制初シングル。「傷ついてもまた立ち上がって進んでいく」と強く歌う曲。",
   },
   {
     title: "ROOOTS",
-    year: 2024,
+    year: 2023,
+    month: 11,
     type: "single",
     description:
       "ギフテッド収録曲。20周年の年にメンバーが作詞・作曲した曲。歌詞の中にNEWSの曲のタイトルが散りばめられてる、まさにrootsと言える曲。",
@@ -71,6 +80,7 @@ const songs = [
   {
     title: "We are Team NEWS",
     year: 2023,
+    month: 8,
     type: "album",
     description:
       "NEWS EXPO収録曲。ライブではコール&レスポンスでNEWSとチームになれる曲。氣志團の綾小路翔提供曲。",
@@ -140,13 +150,25 @@ searchInput.addEventListener("input", () => {
 const sortSelect = document.getElementById("sort");
 
 sortSelect.addEventListener("change", () => {
+  searchInput.value = "";
+
   const value = sortSelect.value;
 
-  if (value === "new") {
-    songs.sort((a, b) => b.year - a.year);
-  } else {
-    songs.sort((a, b) => a.year - b.year);
-  }
+  songs.sort((a, b) => {
+    if (value === "new") {
+      if (a.year !== b.year) {
+        return b.year - a.year;
+      }
+      return b.month - a.month;
+    }
+
+    if (value === "old") {
+      if (a.year !== b.year) {
+        return a.year - b.year;
+      }
+      return a.month - b.month;
+    }
+  });
 
   renderSongs(songs);
 });
