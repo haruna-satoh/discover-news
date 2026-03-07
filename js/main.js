@@ -137,4 +137,18 @@ searchInput.addEventListener("input", () => {
   renderSongs(filteredSongs);
 });
 
+const sortSelect = document.getElementById("sort");
+
+sortSelect.addEventListener("change", () => {
+  const value = sortSelect.value;
+
+  if (value === "new") {
+    songs.sort((a, b) => b.year - a.year);
+  } else {
+    songs.sort((a, b) => a.year - b.year);
+  }
+
+  renderSongs(songs);
+});
+
 console.log(songs);
