@@ -5,6 +5,7 @@ const songs = [
     type: "single",
     month: 7,
     members: 4,
+    tags: ["踊る", "再出発"],
     description:
       "4人体制初シングル。ライブではサビの振り付けを一緒に踊ると楽しい♪「チャンカパーナ」とは「愛しい人」という造語。",
   },
@@ -14,6 +15,7 @@ const songs = [
     month: 11,
     type: "single",
     members: 6,
+    tags: ["ライブ定番", "ジャンプ"],
     description:
       "「もういっちょ！」とジャンプで会場が最高潮になる、ライブ定番の盛り上げ曲。GRe4N BOYZ提供曲。",
   },
@@ -23,6 +25,7 @@ const songs = [
     month: 3,
     type: "album",
     members: 4,
+    tags: ["ライブ定番", "歌う", "応援"],
     description:
       "NEVERLAND収録曲。「前を向いて歩いていく」決意表明の曲。ライブではみんなで歌って一つになり感動すること間違いなし。GRe4N BOYZ提供曲。",
   },
@@ -32,6 +35,7 @@ const songs = [
     month: 7,
     type: "single",
     members: 4,
+    tags: ["応援", "再出発"],
     description:
       "また頑張ろう！と思わせてくれる応援歌。チャンカパーナの収録曲でNEWSの再スタートにぴったりの曲。",
   },
@@ -41,6 +45,7 @@ const songs = [
     month: 8,
     type: "album",
     members: 3,
+    tags: ["応援", "歌う"],
     description:
       "NEWS EXPO収録曲。「人生の主人公は自分。そのまま進めばいい」と思わせてくれるメッセージソング。GRe4N BOYZ提供曲。",
   },
@@ -50,7 +55,8 @@ const songs = [
     month: 11,
     type: "single",
     members: 9,
-    description: "デビュー曲で唯一の9人体制の曲。",
+    tags: ["踊る"],
+    description: "デビュー曲(インディーズ)で唯一の9人体制の曲。",
   },
   {
     title: "星をめざして",
@@ -58,6 +64,7 @@ const songs = [
     month: 3,
     type: "single",
     members: 6,
+    tags: ["再出発", "踊る"],
     description:
       "活動休止後初シングル。メンバーの不祥事・謹慎・脱退を乗り越えて、新たなメンバーで歩き出す6人を応援するような曲。",
   },
@@ -66,6 +73,7 @@ const songs = [
     year: 2020,
     month: 12,
     type: "single",
+    tags: ["再出発", "応援"],
     description:
       "3人体制初シングル。「傷ついてもまた立ち上がって進んでいく」と強く歌う曲。",
   },
@@ -74,6 +82,7 @@ const songs = [
     year: 2023,
     month: 11,
     type: "single",
+    tags: ["周年", "歌う"],
     description:
       "ギフテッド収録曲。20周年の年にメンバーが作詞・作曲した曲。歌詞の中にNEWSの曲のタイトルが散りばめられてる、まさにrootsと言える曲。",
   },
@@ -82,10 +91,15 @@ const songs = [
     year: 2023,
     month: 8,
     type: "album",
+    tags: ["歌う", "ライブ定番"],
     description:
       "NEWS EXPO収録曲。ライブではコール&レスポンスでNEWSとチームになれる曲。氣志團の綾小路翔提供曲。",
   },
 ];
+
+let currentTag = "all";
+let currentSort = "";
+let currentSearch = "";
 
 const songList = document.getElementById("song-list");
 
@@ -120,6 +134,38 @@ function renderSongs(songArray) {
 }
 renderSongs(songs);
 
+function updateSongs() {
+  let filtered = [...songs];
+
+  if (currentSearch !== "") {
+    filtered = filtered.filter((song) =>
+      song.title.toLowerCase().includes(currentSearch),
+    );
+  }
+
+  if (currentTag !== "all") {
+    filtered = filtered.filter(
+      (song) => song.tags && song.tags.includes(currentTag),
+    );
+  }
+
+  if (currentSort === "new") {
+    filtered.sort((a, b) => {
+      if (a.year !== b.year) return b.year - a.year;
+      return b.month - a.month;
+    });
+  }
+
+  if (currentSort === "old") {
+    filtered.sort((a, b) => {
+      if (a.year !== b.year) return a.year - b.year;
+      return a.month - b.month;
+    });
+  }
+
+  renderSongs(filtered);
+}
+
 const closeModal = document.getElementById("close-modal");
 const modal = document.getElementById("modal");
 
@@ -131,46 +177,38 @@ closeModal.addEventListener("click", () => {
 modal.addEventListener("click", (e) => {
   if (e.target === modal) {
     modal.classList.add("hidden");
-    (modal, classList.remove("flex"));
+    modal.classList.remove("flex");
   }
 });
 
 const searchInput = document.getElementById("search");
 
 searchInput.addEventListener("input", () => {
-  const keyword = searchInput.value.toLowerCase();
-
-  const filteredSongs = songs.filter((song) =>
-    song.title.toLowerCase().includes(keyword),
-  );
-
-  renderSongs(filteredSongs);
+  currentSearch = searchInput.value.toLowerCase();
+  updateSongs();
 });
 
 const sortSelect = document.getElementById("sort");
 
 sortSelect.addEventListener("change", () => {
-  searchInput.value = "";
+  currentSort = sortSelect.value;
+  updateSongs();
+});
 
-  const value = sortSelect.value;
+const buttons = document.querySelectorAll("#tag-filter button");
 
-  songs.sort((a, b) => {
-    if (value === "new") {
-      if (a.year !== b.year) {
-        return b.year - a.year;
-      }
-      return b.month - a.month;
-    }
+buttons.forEach((button) => {
+  button.addEventListener("click", () => {
+    buttons.forEach((btn) => {
+      btn.classList.remove("bg-blue-500", "text-white");
+    });
 
-    if (value === "old") {
-      if (a.year !== b.year) {
-        return a.year - b.year;
-      }
-      return a.month - b.month;
-    }
+    button.classList.add("bg-blue-500", "text-white");
+
+    const tag = button.dataset.tag;
+    currentTag = tag;
+    updateSongs();
   });
-
-  renderSongs(songs);
 });
 
 console.log(songs);
