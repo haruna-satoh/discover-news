@@ -142,6 +142,18 @@ function renderSongs(songArray) {
       document.getElementById("modal-description").textContent =
         song.description;
 
+      const modalTags = document.getElementById("modal-tags");
+      modalTags.innerHTML = "";
+
+      if (song.tags) {
+        song.tags.forEach((tag) => {
+          const span = document.createElement("span");
+          span.className = "text-xs bg-gray-200 px-2 py-1 rounded-full";
+          span.textContent = tag;
+          modalTags.appendChild(span);
+        });
+      }
+
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     });
