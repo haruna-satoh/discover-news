@@ -100,11 +100,15 @@ const songs = [
 let currentTag = "all";
 let currentSort = "";
 let currentSearch = "";
+let currentMembers = "all";
 
 const songList = document.getElementById("song-list");
 
 function renderSongs(songArray) {
   songList.innerHTML = "";
+
+  const resultCount = document.getElementById("result-count");
+  resultCount.textContent = `${songs.length}曲中 ${songArray.length}曲表示`;
 
   songArray.forEach((song) => {
     const li = document.createElement("li");
@@ -114,7 +118,20 @@ function renderSongs(songArray) {
 
     li.innerHTML = `
       <h3 class="text-xl font-bold mb-2">${song.title}</h3>
-    <p class="text-gray-500 text-sm">${song.year}年 / ${song.type}</p>
+      <p class="text-gray-500 text-sm mb-2">${song.year}年 / ${song.type}</p>
+
+      <div class="flex flex-wrap gap-1">
+        ${
+          song.tags
+            ? song.tags
+                .map(
+                  (tag) =>
+                    `<span class="text-xs bg-gray-200 px-2 py-1 rounded-full">${tag}</span>`,
+                )
+                .join("")
+            : ""
+        }
+    </div>
     `;
 
     li.addEventListener("click", () => {
@@ -147,6 +164,10 @@ function updateSongs() {
     filtered = filtered.filter(
       (song) => song.tags && song.tags.includes(currentTag),
     );
+  }
+
+  if (currentMembers !== "all") {
+    filtered = filtered.filter((song) => song.members == currentMembers);
   }
 
   if (currentSort === "new") {
@@ -209,6 +230,13 @@ buttons.forEach((button) => {
     currentTag = tag;
     updateSongs();
   });
+});
+
+const memberFilter = document.getElementById("member-filter");
+
+memberFilter.addEventListener("change", () => {
+  currentMembers = memberFilter.value;
+  updateSongs();
 });
 
 console.log(songs);
