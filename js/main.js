@@ -5,7 +5,8 @@ const songs = [
     type: "single",
     month: 7,
     members: 4,
-    tags: ["踊る", "再出発"],
+    tags: ["踊る", "再出発", "PV"],
+    youtube: "https://youtu.be/Ou1UG_PC43Q?si=ALXcWC16qsbDw5BX",
     description:
       "4人体制初シングル。ライブではサビの振り付けを一緒に踊ると楽しい♪「チャンカパーナ」とは「愛しい人」という造語。",
   },
@@ -15,7 +16,8 @@ const songs = [
     month: 11,
     type: "single",
     members: 6,
-    tags: ["ライブ定番", "ジャンプ"],
+    tags: ["ライブ定番", "ジャンプ", "PV"],
+    youtube: "https://youtu.be/bYAvL803fAE?si=87FDACmh09OwocLg",
     description:
       "「もういっちょ！」とジャンプで会場が最高潮になる、ライブ定番の盛り上げ曲。GRe4N BOYZ提供曲。",
   },
@@ -55,7 +57,8 @@ const songs = [
     month: 11,
     type: "single",
     members: 9,
-    tags: ["踊る"],
+    tags: ["踊る", "PV"],
+    youtube: "https://youtu.be/siU_aWbpfsg?si=L6djPnCKZSAtg-EG",
     description: "デビュー曲(インディーズ)で唯一の9人体制の曲。",
   },
   {
@@ -64,7 +67,8 @@ const songs = [
     month: 3,
     type: "single",
     members: 6,
-    tags: ["再出発", "踊る"],
+    tags: ["再出発", "踊る", "PV"],
+    youtube: "https://youtu.be/xgduiwkqn90?si=N4JwnJoKLug4woYs",
     description:
       "活動休止後初シングル。メンバーの不祥事・謹慎・脱退を乗り越えて、新たなメンバーで歩き出す6人を応援するような曲。",
   },
@@ -73,7 +77,8 @@ const songs = [
     year: 2020,
     month: 12,
     type: "single",
-    tags: ["再出発", "応援"],
+    tags: ["再出発", "応援", "PV"],
+    youtube: "https://youtu.be/zTPbbotMFMU?si=hmUQnwnQViezLI8f",
     description:
       "3人体制初シングル。「傷ついてもまた立ち上がって進んでいく」と強く歌う曲。",
   },
@@ -145,6 +150,8 @@ function renderSongs(songArray) {
       const modalTags = document.getElementById("modal-tags");
       modalTags.innerHTML = "";
 
+      const youtubeLink = document.getElementById("youtube-link");
+
       if (song.tags) {
         song.tags.forEach((tag) => {
           const span = document.createElement("span");
@@ -152,6 +159,13 @@ function renderSongs(songArray) {
           span.textContent = tag;
           modalTags.appendChild(span);
         });
+      }
+
+      if (song.youtube) {
+        youtubeLink.href = song.youtube;
+        youtubeLink.style.display = "block";
+      } else {
+        youtubeLink.style.display = "none";
       }
 
       modal.classList.remove("hidden");
