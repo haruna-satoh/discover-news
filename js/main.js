@@ -1,3 +1,4 @@
+// 曲データ
 const songs = [
   {
     title: "チャンカパーナ",
@@ -139,6 +140,7 @@ function renderSongs(songArray) {
     </div>
     `;
 
+    // モーダル
     li.addEventListener("click", () => {
       document.getElementById("modal-title").textContent = song.title;
       document.getElementById("modal-year").textContent =
@@ -211,6 +213,7 @@ function updateSongs() {
   }
 
   renderSongs(filtered);
+  updateURL();
 }
 
 const closeModal = document.getElementById("close-modal");
@@ -264,5 +267,51 @@ memberFilter.addEventListener("change", () => {
   currentMembers = memberFilter.value;
   updateSongs();
 });
+
+// URL保存
+function updateURL() {
+  const params = new URLSearchParams();
+
+  if (currentTag !== "all") {
+    params.set("tag", currentTag);
+  }
+
+  if (currentMembers !== "all") {
+    params.set("members", currentMembers);
+  }
+
+  if (currentSort !== "") {
+    params.set("sort", currentSort);
+  }
+
+  if (currentSearch !== "") {
+    params.set("search", currentSearch);
+  }
+
+  const newURL = "?" + params.toString();
+  history.replaceState(null, "", newURL);
+}
+
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("tag")) {
+  currentTag = params.get("tag");
+}
+
+if (params.get("members")) {
+  currentMembers = params.get("members");
+}
+
+if (params.get("sort")) {
+  currentSort = params.get("sort");
+  sortSelect.value = currentSort;
+}
+
+if (params.get("search")) {
+  currentSearch = params.get("search");
+  searchInput.value = currentSearch;
+}
+
+updateSongs();
 
 console.log(songs);
