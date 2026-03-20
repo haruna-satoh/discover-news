@@ -78,6 +78,7 @@ const songs = [
     year: 2020,
     month: 12,
     type: "single",
+    members: 3,
     tags: ["再出発", "応援", "PV"],
     youtube: "https://youtu.be/zTPbbotMFMU?si=hmUQnwnQViezLI8f",
     description:
@@ -88,6 +89,7 @@ const songs = [
     year: 2023,
     month: 11,
     type: "single",
+    members: 3,
     tags: ["周年", "歌う"],
     description:
       "ギフテッド収録曲。20周年の年にメンバーが作詞・作曲した曲。歌詞の中にNEWSの曲のタイトルが散りばめられてる、まさにrootsと言える曲。",
@@ -97,6 +99,7 @@ const songs = [
     year: 2023,
     month: 8,
     type: "album",
+    members: 3,
     tags: ["歌う", "ライブ定番"],
     description:
       "NEWS EXPO収録曲。ライブではコール&レスポンスでNEWSとチームになれる曲。氣志團の綾小路翔提供曲。",
