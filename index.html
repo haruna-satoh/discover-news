@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discover NEWS - 代表曲一覧</title>
+    <script defer src="./js/main.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen p-6">
+    <header class="mb-8 text-center">
+      <h1 class="text-3xl font-bold">Discover NEWS</h1>
+      <p class="text-gray-600">代表曲一覧</p>
+    </header>
+
+    <input
+      id="search"
+      type="text"
+      placeholder="曲名で検索"
+      class="w-full max-w-md p-3 rounded-xl border"
+    />
+
+    <p id="result-count" class="text-sm text-gray-500 mb-4"></p>
+
+    <select id="sort" class="border p-2 rounded-md">
+      <option value="">並び替え</option>
+      <option value="new">新しい順</option>
+      <option value="old">古い順</option>
+    </select>
+
+    <select id="member-filter" class="border p-2 rounded-md">
+      <option value="">メンバー数</option>
+      <option value="all">すべて</option>
+      <option value="9">9人</option>
+      <option value="8">8人</option>
+      <option value="6">6人</option>
+      <option value="4">4人</option>
+      <option value="3">3人</option>
+    </select>
+
+    <div id="tag-filter">
+      <button
+        data-tag="all"
+        class="tag-btn px-3 py-1 border rounded-full bg-blue-500 text-white"
+      >
+        すべて
+      </button>
+      <button data-tag="踊る" class="tag-btn px-3 py-1 border rounded-full">
+        踊る
+      </button>
+      <button data-tag="再出発" class="tag-btn px-3 py-1 border rounded-full">
+        再出発
+      </button>
+      <button
+        data-tag="ライブ定番"
+        class="tag-btn px-3 py-1 border rounded-full"
+      >
+        ライブ定番
+      </button>
+      <button data-tag="ジャンプ" class="tag-btn px-3 py-1 border rounded-full">
+        ジャンプ
+      </button>
+      <button data-tag="歌う" class="tag-btn px-3 py-1 border rounded-full">
+        歌う
+      </button>
+      <button data-tag="応援" class="tag-btn px-3 py-1 border rounded-full">
+        応援
+      </button>
+      <button data-tag="周年" class="tag-btn px-3 py-1 border rounded-full">
+        周年
+      </button>
+      <button data-tag="PV" class="tag-btn px-3 py-1 border rounded-full">
+        PV
+      </button>
+    </div>
+
+    <main>
+      <section>
+        <h2>代表曲</h2>
+        <ul id="song-list" class="grid gap-6 md:grid-cols-2"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Discover NEWS</p>
+    </footer>
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center"
+    >
+      <div class="bg-white p-6 rounded-2xl w-80 relative">
+        <button id="close-modal" class="absolute top-2 right-2 text-gray-500">
+          ✖️
+        </button>
+        <h2 id="modal-title" class="text-xl font-bold mb-2"></h2>
+        <p id="modal-year" class="text-gray-600"></p>
+        <p id="modal-type" class="text-gray-600"></p>
+        <div id="modal-tags" class="flex flex-wrap gap-2 mt-2"></div>
+        <p id="modal-description" class="text-gray-700 mt-2"></p>
+        <a
+          id="youtube-link"
+          target="_blank"
+          class="text-blue-500 underline mt-3 block"
+        >
+          YouTubeで見る
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
