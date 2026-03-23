@@ -43,7 +43,7 @@ const songs = [
       "また頑張ろう！と思わせてくれる応援歌。チャンカパーナの収録曲でNEWSの再スタートにぴったりの曲。",
   },
   {
-    title: "劇判",
+    title: "劇伴",
     year: 2023,
     month: 8,
     type: "album",
